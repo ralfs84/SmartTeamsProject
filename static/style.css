@@ -1,0 +1,730 @@
+
+/* =========================
+   GENERAL PAGE STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #121213;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   MAIN THREE COLUMN LAYOUT
+========================= */
+
+.page {
+    display: grid;
+
+    grid-template-columns: 230px 450px 260px;
+
+    justify-content: center;
+    align-items: start;
+
+    gap: 45px;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 30px 20px;
+}
+
+
+/* =========================
+   LEFT SIDEBAR
+========================= */
+
+.left-sidebar {
+    width: 230px;
+
+    position: sticky;
+
+    top: 20px;
+}
+
+.sidebar-box {
+    background: #252526;
+
+    padding: 18px;
+
+    border-radius: 8px;
+
+    margin-bottom: 20px;
+}
+
+
+/* WRONG LETTERS */
+
+.wrong-letters h3 {
+    font-size: 17px;
+
+    margin-bottom: 15px;
+}
+
+.letter-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.wrong-letter {
+    background: #cc3333;
+
+    color: white;
+
+    padding: 8px 12px;
+
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+}
+
+.muted {
+    color: #888;
+}
+
+
+/* INSTRUCTIONS */
+
+.instructions h3 {
+    font-size: 18px;
+
+    margin-bottom: 15px;
+}
+
+.instructions p {
+    color: #ccc;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    margin-bottom: 12px;
+}
+
+.instructions strong {
+    color: white;
+}
+
+.example {
+    display: inline-block;
+
+    width: 15px;
+    height: 15px;
+
+    margin-right: 5px;
+
+    vertical-align: middle;
+
+    border-radius: 2px;
+}
+
+.instruction-divider {
+    border-top: 1px solid #444;
+
+    margin: 15px 0;
+}
+
+
+/* =========================
+   CENTRE GAME
+========================= */
+
+.game {
+    width: 450px;
+
+    text-align: center;
+}
+
+.game-header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 45px;
+
+    letter-spacing: 8px;
+
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+
+    margin-bottom: 20px;
+}
+
+.attempts {
+    color: #aaa;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   WORDLE BOARD
+========================= */
+
+.board {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    align-items: center;
+}
+
+.row {
+    display: flex;
+
+    gap: 6px;
+}
+
+.tile {
+    width: 65px;
+    height: 65px;
+
+    border: 2px solid #565758;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+}
+
+.empty {
+    background: transparent;
+}
+
+
+/* LETTER COLOURS */
+
+.green {
+    background: #538d4e;
+
+    border-color: #538d4e;
+
+    color: white;
+}
+
+.yellow {
+    background: #b59f3b;
+
+    border-color: #b59f3b;
+
+    color: white;
+}
+
+.red {
+    background: #cc3333;
+
+    border-color: #cc3333;
+
+    color: white;
+}
+
+
+/* =========================
+   GUESS INPUT
+========================= */
+
+.guess-form {
+    margin-top: 25px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+}
+
+input {
+    width: 190px;
+
+    padding: 12px;
+
+    font-size: 18px;
+
+    text-transform: lowercase;
+
+    border-radius: 5px;
+
+    border: none;
+
+    outline: none;
+}
+
+button {
+    background: #538d4e;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    padding: 12px 20px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #65a85e;
+}
+
+
+/* =========================
+   ERROR / WIN / LOSE
+========================= */
+
+.error {
+    color: #ff6666;
+
+    margin-top: 15px;
+}
+
+.win {
+    color: #538d4e;
+
+    margin-top: 25px;
+
+    font-size: 30px;
+}
+
+.lose {
+    color: #cc3333;
+
+    margin-top: 25px;
+
+    font-size: 30px;
+}
+
+.result-message {
+    margin-top: 12px;
+
+    color: #ccc;
+}
+
+.restart {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding: 12px 25px;
+
+    background: #538d4e;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 5px;
+
+    font-weight: bold;
+}
+
+.restart:hover {
+    background: #65a85e;
+}
+
+.game-footer {
+    margin-top: 35px;
+
+    color: #666;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   RIGHT ADVERTISING SIDEBAR
+========================= */
+
+.advertisements {
+    width: 260px;
+
+    position: sticky;
+
+    top: 20px;
+}
+
+.advertisements h2 {
+    margin-bottom: 20px;
+
+    font-size: 22px;
+
+    text-align: center;
+}
+
+
+/* AD WINDOW */
+
+.ad-window {
+    width: 100%;
+
+    height: 300px;
+
+    overflow: hidden;
+
+    background: #252526;
+
+    border-radius: 10px;
+}
+
+
+/* ANIMATED AD SLIDER */
+
+.ad-slider {
+    display: flex;
+
+    flex-direction: column;
+
+    animation: scrollAds 8s infinite;
+}
+
+
+/* INDIVIDUAL ADVERT */
+
+.ad-slide {
+    width: 100%;
+
+    height: 300px;
+
+    flex-shrink: 0;
+
+    padding: 10px;
+
+    text-align: center;
+}
+
+.ad-slide img {
+    width: 100%;
+
+    height: 240px;
+
+    object-fit: cover;
+
+    border-radius: 5px;
+}
+
+.ad-slide p {
+    color: #aaa;
+
+    font-size: 13px;
+
+    margin-top: 8px;
+}
+
+
+/* =========================
+   ADVERT ANIMATION
+========================= */
+
+@keyframes scrollAds {
+
+    0%, 25% {
+        transform: translateY(0);
+    }
+
+    30%, 55% {
+        transform: translateY(-300px);
+    }
+
+    60%, 85% {
+        transform: translateY(-600px);
+    }
+
+    90%, 100% {
+        transform: translateY(-900px);
+    }
+
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1050px) {
+
+    .page {
+        grid-template-columns: 1fr;
+
+        justify-items: center;
+
+        gap: 30px;
+    }
+
+    .left-sidebar {
+        position: static;
+
+        width: 100%;
+
+        max-width: 450px;
+    }
+
+    .game {
+        width: 100%;
+
+        max-width: 450px;
+    }
+
+    .advertisements {
+        position: static;
+
+        width: 100%;
+
+        max-width: 300px;
+    }
+
+    .tile {
+        width: 55px;
+
+        height: 55px;
+    }
+
+}
+
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 400px) {
+
+    .page {
+        padding: 15px 10px;
+    }
+
+    .tile {
+        width: 48px;
+
+        height: 48px;
+
+        font-size: 23px;
+    }
+
+    .game {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+
+    .guess-form {
+        flex-wrap: wrap;
+    }
+
+    
+/* =========================
+   NO-SCROLL DESKTOP LAYOUT
+========================= */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.page {
+    height: 100vh;
+    max-width: 1400px;
+    padding: 15px 20px;
+
+    grid-template-columns: 220px 420px 240px;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 35px;
+    overflow: hidden;
+}
+
+/* LEFT SIDEBAR */
+
+.left-sidebar {
+    position: static;
+    width: 220px;
+}
+
+.sidebar-box {
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.instructions p {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.wrong-letters h3,
+.instructions h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+/* CENTRE GAME */
+
+.game {
+    width: 420px;
+}
+
+.game-header {
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    margin-bottom: 8px;
+}
+
+.attempts {
+    margin-bottom: 8px;
+}
+
+/* SMALLER WORDLE TILES */
+
+.board {
+    gap: 4px;
+}
+
+.row {
+    gap: 4px;
+}
+
+.tile {
+    width: 55px;
+    height: 55px;
+    font-size: 25px;
+}
+
+/* INPUT */
+
+.guess-form {
+    margin-top: 15px;
+}
+
+input {
+    padding: 10px;
+}
+
+button {
+    padding: 10px 16px;
+}
+
+.game-footer {
+    margin-top: 15px;
+}
+
+/* RIGHT ADVERT */
+
+.advertisements {
+    position: static;
+    width: 240px;
+}
+
+.advertisements h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.ad-window {
+    height: 260px;
+}
+
+.ad-slide {
+    height: 260px;
+}
+
+.ad-slide img {
+    height: 205px;
+}
+
+/* AD ANIMATION ADJUSTMENT */
+
+@keyframes scrollAds {
+    0%, 25% {
+        transform: translateY(0);
+    }
+
+    30%, 55% {
+        transform: translateY(-260px);
+    }
+
+    60%, 85% {
+        transform: translateY(-520px);
+    }
+
+    90%, 100% {
+        transform: translateY(-780px);
+    }
+}
+
+/* MOBILE: ALLOW NATURAL SCROLLING */
+
+@media (max-width: 1050px) {
+
+    html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .page {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+
+        grid-template-columns: 1fr;
+        justify-items: center;
+
+        padding: 20px 10px;
+        gap: 25px;
+    }
+
+    .left-sidebar {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .game {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .advertisements {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+}
