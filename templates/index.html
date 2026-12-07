@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOTwordle</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="left-sidebar">
+
+        <div class="sidebar-box wrong-letters">
+
+            <h3>Letters not in the word</h3>
+
+            {% if wrong %}
+                <div class="letter-list">
+                    {% for letter in wrong %}
+                        <span class="wrong-letter">{{ letter }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">None yet</p>
+            {% endif %}
+
+        </div>
+
+
+        <div class="sidebar-box instructions">
+
+            <h3>How to play</h3>
+
+            <p>
+                <span class="example green"></span>
+                <strong>Green</strong>
+                Correct letter and position.
+            </p>
+
+            <p>
+                <span class="example yellow"></span>
+                <strong>Yellow</strong>
+                Correct letter, wrong position.
+            </p>
+
+            <p>
+                <span class="example red"></span>
+                <strong>Red</strong>
+                Letter isn't in the word.
+            </p>
+
+            <div class="instruction-divider"></div>
+
+            <p>Guess the four-letter word.</p>
+
+            <p>You have 7 attempts.</p>
+
+            <p>All guesses must be VALID "dictionary" words.</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CENTRE GAME -->
+
+    <main class="game">
+
+        <header class="game-header">
+
+            <h1>NOTwordle</h1>
+
+            <p class="subtitle">
+                Guess the four-letter word!
+            </p>
+
+            <p class="attempts">
+                Attempts: {{ attempts }} / 7
+            </p>
+
+        </header>
+
+
+        <!-- WORDLE BOARD -->
+
+        <div class="board">
+
+            {% for row_number in range(7) %}
+
+                <div class="row">
+
+                    {% if row_number < rows|length %}
+
+                        {% for tile in rows[row_number] %}
+
+                            <div class="tile {{ tile.colour }}">
+                                {{ tile.letter }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        {% for i in range(4) %}
+
+                            <div class="tile empty"></div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+            <p class="error">
+                {{ error }}
+            </p>
+
+        {% endif %}
+
+
+        <!-- GAME OVER / WIN -->
+
+        {% if game_over %}
+
+            {% if won %}
+
+                <h2 class="win">YOU WIN!</h2>
+
+                <p class="result-message">
+                    Yippeeeee! You guessed the word!
+                </p>
+
+            {% else %}
+
+                <h2 class="lose">GAME OVER!</h2>
+
+                <p class="result-message">
+                    The word was
+                    <strong>{{ answer }}</strong>
+                </p>
+
+            {% endif %}
+
+            <a href="{{ url_for('restart') }}"
+               class="restart">
+                Play Again
+            </a>
+
+        {% else %}
+
+
+            <!-- GUESS INPUT -->
+
+            <form method="POST" class="guess-form">
+
+                <input
+                    type="text"
+                    name="guess"
+                    placeholder="Enter 4 letters"
+                    maxlength="4"
+                    minlength="4"
+                    autocomplete="off"
+                    autofocus
+                    required
+                >
+
+                <button type="submit">
+                    GUESS
+                </button>
+
+            </form>
+
+        {% endif %}
+
+
+        <footer class="game-footer">
+
+            <p>Good luck!</p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- RIGHT ADVERTISING SIDEBAR -->
+
+    <aside class="advertisements">
+
+        <h2>Advertisements</h2>
+
+        <div class="ad-window">
+
+            <div class="ad-slider">
+
+
+                <!-- ADVERTISEMENT 1 -->
+
+                <div class="ad-slide">
+
+                    <img
+                        src="{{ url_for('static', filename='images/ad1.jpg') }}"
+                        alt="Advertisement 1"
+                    >
+
+                    <p>Advertisement</p>
+
+                </div>
+
+
+                <!-- ADVERTISEMENT 2 -->
+
+                <div class="ad-slide">
+
+                    <img
+                        src="{{ url_for('static', filename='images/ad2.jpg') }}"
+                        alt="Advertisement 2"
+                    >
+
+                    <p>Advertisement</p>
+
+                </div>
+
+
+                <!-- ADVERTISEMENT 3 -->
+
+                <div class="ad-slide">
+
+                    <img
+                        src="{{ url_for('static', filename='images/ad3.jpg') }}"
+                        alt="Advertisement 3"
+                    >
+
+                    <p>Advertisement</p>
+
+                </div>
+
+
+                <!-- DUPLICATE FIRST AD FOR LOOPING -->
+
+                <div class="ad-slide">
+
+                    <img
+                        src="{{ url_for('static', filename='images/ad1.jpg') }}"
+                        alt="Advertisement 1"
+                    >
+
+                    <p>Advertisement</p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</div>
+
+</body>
+</html>
